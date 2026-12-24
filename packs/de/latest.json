@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.de",
+  "name": "German dictionary",
+  "language": "de",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-de-v1.0.0/langplayer-dict-de.lpdpack",
+  "sha256": "bef3cdde47bea119a53f4b9f2b6559df953e1dd627f9911ca5038b2d2976f968",
+  "license": "CC BY-SA 4.0"
+}
