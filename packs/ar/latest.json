@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.ar",
+  "name": "Arabic dictionary",
+  "language": "ar",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-ar-v1.0.0/langplayer-dict-ar.lpdpack",
+  "sha256": "f22b891ef202aa2e729bd06ffbe55a92df4a50edaf4f936df0297f6124717d6b",
+  "license": "CC BY-SA 4.0"
+}
