@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.bn",
+  "name": "Bangla dictionary",
+  "language": "bn",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-bn-v1.0.0/langplayer-dict-bn.lpdpack",
+  "sha256": "1e98d3109d2400ccb437fd0132985e31fc2ef2d9a807dd288b5deac74b78324c",
+  "license": "CC BY-SA 4.0"
+}
