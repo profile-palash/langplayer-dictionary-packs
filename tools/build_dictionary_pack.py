@@ -38,18 +38,19 @@ def main():
     ap.add_argument("--update-url", default="")
     a = ap.parse_args()
     rows = {}
-    for line in Path(a.input).read_text(encoding="utf-8").splitlines():
-        if not line.strip(): continue
-        obj = json.loads(line); word = (obj.get("word") or "").strip().lower()
-        if not word: continue
-        phonetic, entries = entries_from(obj)
-        entries = [e for e in entries if e.get("defs")]
-        if not entries: continue
-        if word in rows:  # merge parts of speech for the same word
-            old_phonetic, old = rows[word]
-            rows[word] = (old_phonetic or phonetic, (old + entries)[:3])
-        else:
-            rows[word] = (phonetic, entries[:3])
+    with Path(a.input).open(encoding="utf-8", errors="ignore") as fh:
+        for line in fh:
+            if not line.strip(): continue
+            obj = json.loads(line); word = (obj.get("word") or "").strip().lower()
+            if not word: continue
+            phonetic, entries = entries_from(obj)
+            entries = [e for e in entries if e.get("defs")]
+            if not entries: continue
+            if word in rows:  # merge parts of speech for the same word
+                old_phonetic, old = rows[word]
+                rows[word] = (old_phonetic or phonetic, (old + entries)[:3])
+            else:
+                rows[word] = (phonetic, entries[:3])
     with tempfile.TemporaryDirectory() as td:
         db = Path(td) / "dictionary.db"
         con = sqlite3.connect(db)
@@ -64,8 +65,12 @@ def main():
         with zipfile.ZipFile(a.output, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("pack.json", json.dumps(manifest, indent=2, ensure_ascii=False))
             z.write(db, "dictionary.db"); z.writestr("ATTRIBUTION.md", attribution)
-    data = Path(a.output).read_bytes()
-    print(f"{a.output}: {len(rows)} words, sha256 {hashlib.sha256(data).hexdigest()}")
-    print(json.dumps({"version":a.version,"downloadUrl":"","sha256":hashlib.sha256(data).hexdigest()}))
+    hasher = hashlib.sha256()
+    with Path(a.output).open("rb") as pack:
+        for chunk in iter(lambda: pack.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    digest = hasher.hexdigest()
+    print(f"{a.output}: {len(rows)} words, sha256 {digest}")
+    print(json.dumps({"version":a.version,"downloadUrl":"","sha256":digest}))
 
 if __name__ == "__main__": main()
