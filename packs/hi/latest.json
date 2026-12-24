@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.hi",
+  "name": "Hindi dictionary",
+  "language": "hi",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-hi-v1.0.0/langplayer-dict-hi.lpdpack",
+  "sha256": "e8a0d5985b37098751163c16f3d5f0f84c7c6cd04c4b1f6559bfc386b0a1a2e3",
+  "license": "CC BY-SA 4.0"
+}
