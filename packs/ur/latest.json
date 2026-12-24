@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.ur",
+  "name": "Urdu dictionary",
+  "language": "ur",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-ur-v1.0.0/langplayer-dict-ur.lpdpack",
+  "sha256": "84639f7f5721d5e050a052170ebb458cd6a62208395f0ec5fb2b6e3fda41b942",
+  "license": "CC BY-SA 4.0"
+}
