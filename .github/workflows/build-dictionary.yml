@@ -1,0 +1,147 @@
+name: Build and release dictionary
+
+'on':
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Dictionary language code
+        required: true
+        default: es
+        type: string
+      version:
+        description: Dictionary version
+        required: true
+        default: 1.0.0
+        type: string
+      name:
+        description: Dictionary name
+        required: true
+        default: Spanish dictionary
+        type: string
+      source_url:
+        description: Kaikki.org JSONL source URL
+        required: true
+        default: https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate inputs
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          VERSION: ${{ inputs.version }}
+          NAME: ${{ inputs.name }}
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          [[ "$LANGUAGE" =~ ^[a-z0-9-]+$ ]] || { echo "Invalid language code" >&2; exit 1; }
+          [[ "$VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9.+-]*$ ]] || { echo "Invalid version" >&2; exit 1; }
+          [[ -n "$NAME" && -n "$SOURCE_URL" ]] || { echo "Name and source URL are required" >&2; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Download source JSONL
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          source_file="${RUNNER_TEMP}/dictionary.jsonl"
+          curl -fL --retry 3 --output "$source_file" "$SOURCE_URL"
+          test -s "$source_file"
+          echo "SOURCE_FILE=$source_file" >> "$GITHUB_ENV"
+
+      - name: Build dictionary pack
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          VERSION: ${{ inputs.version }}
+          NAME: ${{ inputs.name }}
+          SOURCE_FILE: ${{ runner.temp }}/dictionary.jsonl
+        run: |
+          mkdir -p dist
+          pack_file="dist/langplayer-dict-${LANGUAGE}.lpdpack"
+          python tools/build_dictionary_pack.py \
+            "$SOURCE_FILE" "$pack_file" \
+            --id "langplayer.dictionary.${LANGUAGE}" \
+            --name "$NAME" \
+            --language "$LANGUAGE" \
+            --version "$VERSION" \
+            --update-url "https://raw.githubusercontent.com/profile-palash/langplayer-dictionary-packs/main/packs/${LANGUAGE}/latest.json"
+          test -s "$pack_file"
+          echo "PACK_FILE=$pack_file" >> "$GITHUB_ENV"
+
+      - name: Generate latest.json
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          VERSION: ${{ inputs.version }}
+          NAME: ${{ inputs.name }}
+          PACK_FILE: dist/langplayer-dict-${{ inputs.language }}.lpdpack
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          language = os.environ["LANGUAGE"]
+          version = os.environ["VERSION"]
+          pack_path = Path(os.environ["PACK_FILE"])
+          hasher = hashlib.sha256()
+          with pack_path.open("rb") as pack_file:
+              for chunk in iter(lambda: pack_file.read(1024 * 1024), b""):
+                  hasher.update(chunk)
+          digest = hasher.hexdigest()
+          metadata = {
+              "id": f"langplayer.dictionary.{language}",
+              "name": os.environ["NAME"],
+              "language": language,
+              "version": version,
+              "downloadUrl": (
+                  "https://github.com/profile-palash/langplayer-dictionary-packs/"
+                  f"releases/download/dict-{language}-v{version}/"
+                  f"langplayer-dict-{language}.lpdpack"
+              ),
+              "sha256": digest,
+              "license": "CC BY-SA 4.0",
+          }
+          output = Path("packs") / language / "latest.json"
+          output.parent.mkdir(parents=True, exist_ok=True)
+          with output.open("w", encoding="utf-8") as metadata_file:
+              json.dump(metadata, metadata_file, indent=2, ensure_ascii=False)
+              metadata_file.write("\n")
+          PY
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: dict-${{ inputs.language }}-v${{ inputs.version }}
+          name: ${{ inputs.name }} ${{ inputs.version }}
+          body: |
+            Dictionary data sourced from Wiktionary, processed by Wiktextract and available via kaikki.org.
+            Wiktionary contributors are credited under CC BY-SA 4.0.
+            Sources: https://kaikki.org/ and https://www.wiktionary.org/
+          files: dist/langplayer-dict-${{ inputs.language }}.lpdpack
+          overwrite_files: true
+          fail_on_unmatched_files: true
+
+      - name: Commit latest.json to main when changed
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          metadata_file="packs/${LANGUAGE}/latest.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$metadata_file"
+          if ! git diff --cached --quiet -- "$metadata_file"; then
+            git commit -m "Publish ${LANGUAGE} dictionary ${VERSION} latest.json"
+            git push origin HEAD:main
+          fi
