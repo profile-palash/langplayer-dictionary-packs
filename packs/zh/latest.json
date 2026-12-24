@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.zh",
+  "name": "Chinese dictionary",
+  "language": "zh",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-zh-v1.0.0/langplayer-dict-zh.lpdpack",
+  "sha256": "048fbd4c95f499f6c9f68f14b110d0ab8f198ada8990920db950d1d7a336ea00",
+  "license": "CC BY-SA 4.0"
+}
