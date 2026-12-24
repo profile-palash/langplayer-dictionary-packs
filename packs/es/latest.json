@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.es",
+  "name": "Spanish dictionary",
+  "language": "es",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-es-v1.0.0/langplayer-dict-es.lpdpack",
+  "sha256": "2d96c2ab09177e88275a6bb62b3f9ab04eff7f37beb51ece0d900d53b613458d",
+  "license": "CC BY-SA 4.0"
+}
