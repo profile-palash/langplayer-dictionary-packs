@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.en",
+  "name": "English dictionary",
+  "language": "en",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-en-v1.0.0/langplayer-dict-en.lpdpack",
+  "sha256": "24924568ecc2d7c654beadafb3ecb87a88e7b12c416509316dc1938dcbc6b871",
+  "license": "CC BY-SA 4.0"
+}
