@@ -1,0 +1,9 @@
+{
+  "id": "langplayer.dictionary.ja",
+  "name": "Japanese dictionary",
+  "language": "ja",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-ja-v1.0.0/langplayer-dict-ja.lpdpack",
+  "sha256": "490c5df78de4508f11ba9310ac0107c02e4c5eb751f98a4a0e3c5f759506a451",
+  "license": "CC BY-SA 4.0"
+}
