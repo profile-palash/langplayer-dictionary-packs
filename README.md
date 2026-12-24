@@ -1,0 +1,26 @@
+# LangPlayer dictionary packs
+
+Offline dictionary packs for LangPlayer, as separate downloads. Packs are
+data only (no code) and are never bundled in the LangPlayer app binary.
+
+Install a pack in LangPlayer: Settings → Dictionary → Offline dictionary
+packs → Install dictionary pack from file. Word lookups then use the pack
+first and fall back to the online dictionary.
+
+## Data and licence
+
+Pack data comes from Wiktionary via Wiktextract/kaikki.org and is licensed
+CC BY-SA 4.0: attribution is inside every pack (`ATTRIBUTION.md`) and packs
+must stay shareable under the same licence. FreeDict sources have mixed
+licences per dictionary; a pack built from FreeDict must record that
+dictionary's licence and attribution in its manifest before release.
+
+## Building a pack
+
+    python3 tools/build_dictionary_pack.py kaikki-es.jsonl langplayer-dict-es.lpdpack \
+      --id es --name "Spanish dictionary" --language es --version 1.0.0 \
+      --update-url https://raw.githubusercontent.com/profile-palash/langplayer-dictionary-packs/main/packs/es/latest.json
+
+Each pack folder under `packs/<language>/` holds `latest.json`
+(version, downloadUrl, sha256) used by LangPlayer's user-initiated update
+check. Releases attach the `.lpdpack` files.
