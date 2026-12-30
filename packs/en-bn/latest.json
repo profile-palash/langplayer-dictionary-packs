@@ -1,0 +1,10 @@
+{
+  "id": "en-bn",
+  "name": "English to Bangla dictionary",
+  "language": "en",
+  "definitionLanguage": "bn",
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/profile-palash/langplayer-dictionary-packs/releases/download/dict-en-bn-v1.0.0/langplayer-dict-en-bn.lpdpack",
+  "sha256": "c9dd436658eb578df530ce4757eed6356700a5e1896bb6ed90efdecda4b8d0bd",
+  "license": "GPL-3.0"
+}
