@@ -32,3 +32,11 @@ like every pack, and is not part of the LangPlayer app. Build it with
 Each pack folder under `packs/<language>/` holds `latest.json`
 (version, downloadUrl, sha256) used by LangPlayer's user-initiated update
 check. Releases attach the `.lpdpack` files.
+
+## Pack contract
+
+New packs declare `kind: "dictionary-pack"` (with the older
+`dictionary` kind kept as an alias), category, capabilities and
+languages in `pack.json`, for LangPlayer's pluggable add-on core.
+Already-published packs are unchanged and keep working; a pack is
+only rebuilt when its data changes.

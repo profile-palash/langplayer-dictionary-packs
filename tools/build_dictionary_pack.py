@@ -60,7 +60,13 @@ def main():
         con.executemany("INSERT INTO entries VALUES(?,?,?)",
                         [(w, p, json.dumps(e, ensure_ascii=False)) for w, (p, e) in sorted(rows.items())])
         con.commit(); con.close()
-        manifest = {"apiVersion":1,"id":a.id,"name":a.name,"language":a.language,"version":a.version,
+        manifest = {"apiVersion":1,"manifestVersion":2,"kind":"dictionary-pack",
+                    "kindAliases":["dictionary"],"category":"Dictionary",
+                    "capabilities":["dictionary-lookup","offline"],
+                    "languages":[a.language],"hosts":[],"setup":False,
+                    "authCapability":{"type":"none","userKey":False},
+                    "aliases":[],"replaces":[],"settings":[],"settingsSchemaVersion":2,
+                    "id":a.id,"name":a.name,"language":a.language,"version":a.version,
                     "author":a.author,"source":a.source,"license":a.license,"attribution":a.attribution,
                     "updateUrl":a.update_url,"entryCount":len(rows)}
         if a.definition_language: manifest["definitionLanguage"] = a.definition_language
